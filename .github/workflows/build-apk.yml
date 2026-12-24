@@ -29,13 +29,10 @@ jobs:
         run: |
           export ANDROID_HOME="/home/runner/Android/Sdk"
           export ANDROID_NDK_HOME="$(find /home/runner/Android/Sdk/ndk -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          cd src/android
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          scripts/android/cmake_android.sh arm64 DDNet org.ddnet.client Debug build-android-debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ddnet-apk
-          path: src/android/app/build/outputs/apk/debug/*.apk
+          path: build-android-debug/DDNet.apk
